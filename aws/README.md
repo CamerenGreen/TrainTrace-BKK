@@ -41,7 +41,7 @@ In Athena select the returned workgroup and database. Wait for Lambda to write t
 Deleting the stack retains the raw and processed buckets and all their data. Remove retained resources manually only when no longer needed. Re-export after network/fare model changes. This is a data pipeline, not an external station scraper; integrating an operator feed needs its documented source and schema.
 
 
-## Verified deployment (30 November 2026)
+## Verified deployment (November 2026)
 
 - Profile: `aws-projects`; region: `us-east-2`
 - Stack: `traintrace-data`
