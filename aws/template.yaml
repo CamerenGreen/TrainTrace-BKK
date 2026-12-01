@@ -196,6 +196,30 @@ Resources:
           FrameOptions: {FrameOption: DENY, Override: true}
           ReferrerPolicy: {ReferrerPolicy: strict-origin-when-cross-origin, Override: true}
           StrictTransportSecurity: {AccessControlMaxAgeSec: 31536000, Override: true}
+  WebsiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: TrainTrace canonical AWS frontend
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: website
+            DomainName: !GetAtt WebsiteBucket.RegionalDomainName
+            OriginAccessControlId: !Ref WebsiteOriginAccess
+            S3OriginConfig: {OriginAccessIdentity: ''}
+        DefaultCacheBehavior:
+          TargetOriginId: website
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: !Ref WebsiteCache
+          ResponseHeadersPolicyId: !Ref WebsiteHeaders
+        ViewerCertificate: {CloudFrontDefaultCertificate: true}
 Outputs:
   RawBucketName: {Value: !Ref RawBucket}
   DataBucketName: {Value: !Ref DataBucket}
