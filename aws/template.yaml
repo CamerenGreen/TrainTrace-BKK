@@ -117,6 +117,19 @@ Resources:
         ResultConfiguration:
           OutputLocation: !Sub 's3://${DataBucket}/query-results/'
           EncryptionConfiguration: {EncryptionOption: SSE_S3}
+  RawTransportPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt RawBucket.Arn, !Sub '${RawBucket.Arn}/*']
+            Condition:
+              Bool: {'aws:SecureTransport': false}
 Outputs:
   RawBucketName: {Value: !Ref RawBucket}
   DataBucketName: {Value: !Ref DataBucket}
