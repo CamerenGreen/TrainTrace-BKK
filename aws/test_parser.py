@@ -57,3 +57,13 @@ app.boto3.client = lambda name: empty
 app.handler(event, None)
 assert empty.writes[0]["IfNoneMatch"] == "*"
 print("Passed: existing-output and first-upload conditional writes")
+
+for field, value in [("estimated_minutes", float("nan")), ("estimated_fare_thb", float("inf")), ("transfers", 1.5), ("stops", True)]:
+    invalid = dict(payload, rows=[dict(payload["rows"][0], **{field: value}), *payload["rows"][1:]])
+    try:
+        parse(invalid)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f"Accepted invalid {field}")
+print("Passed: nonfinite, boolean and fractional metric rejection")
