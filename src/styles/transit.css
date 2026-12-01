@@ -1,0 +1,48 @@
+/* Transit utility styling: hierarchy through type and space, not nested cards. */
+:root, body { font-family: Arial, "Segoe UI", sans-serif; color: #202724; background: #f4f5f3; }
+.app-header { height: 72px; border: 0; background: #fff; }
+.brand, .intro h1, .planner-title h2, .map-heading h2 { letter-spacing: normal; }
+.brand { font-size: 22px; }
+.brand-icon { border-radius: 4px; background: #173f32; }
+.brand-city { border: 0; padding: 0; margin-left: 6px; color: #515b55; letter-spacing: normal; font-size: 13px; }
+.intro { padding: 32px 0 28px; align-items: baseline; }
+.intro h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 700; max-width: 800px; }
+.estimate-badge { color: #515b55; font-size: 13px; padding: 0; font-weight: 400; }
+.estimate-badge > span { display: none; }
+.workspace { gap: 32px; grid-template-columns: 340px minmax(0, 1fr); }
+.planner-card { border: 0; border-radius: 0; box-shadow: none; padding: 24px; }
+.planner-title { margin-bottom: 24px; }
+.section-icon { display: none; }
+.planner-title h2, .map-heading h2 { font-size: 22px; font-weight: 700; }
+.eyebrow { font-size: 13px; letter-spacing: normal; text-transform: none; color: #515b55; }
+.map-card { border: 0; border-radius: 0; box-shadow: none; }
+.map-heading { padding: 24px 24px 16px; }
+.schematic-tag { border: 0; background: none; padding: 0; color: #515b55; font-size: 12px; }
+.map-filters { gap: 4px; }
+.map-filters button { border: 0; border-radius: 0; background: transparent; min-height: 44px; font-size: 13px; }
+.map-filters button.active { background: #edf0ed; box-shadow: inset 0 -2px #173f32; }
+.map-instruction { background: #fff; border: 0; border-radius: 0; box-shadow: none; color: #515b55; }
+.map-footer { border: 0; color: #515b55; font-size: 12px; }
+.preferences, .preferences button, .search-button, .station-input-wrap, .route-options button { border-radius: 4px; }
+.search-button { background: #173f32; min-height: 48px; }
+.preferences button { min-height: 44px; }
+.station-field label, .preference-label { font-size: 13px; color: #515b55; }
+.empty-journey { padding-top: 24px; }
+.empty-journey > button { border: 0; border-radius: 0; background: none; min-height: 44px; }
+.journey-metrics strong { color: #202724; font-size: 28px; }
+.journey-metrics div > span, .ride-step p, .planner-footnote, .departure-note { color: #515b55; }
+.station-popover, .data-dialog, .station-options { border-radius: 4px; }
+.map-controls { border-radius: 4px; }
+.map-controls button { width: 44px; height: 44px; }
+.page-footer { border: 0; color: #515b55; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #173f32; outline-offset: 3px; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: 300px minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .intro { display: block; padding: 24px 0; }
+  .intro h1 { font-size: 28px; }
+  .intro > .estimate-badge { max-width: none; margin-top: 12px; }
+  .planner-card { padding: 20px; }
+  .map-heading { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
