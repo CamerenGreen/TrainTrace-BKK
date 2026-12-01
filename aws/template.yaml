@@ -130,6 +130,19 @@ Resources:
             Resource: [!GetAtt RawBucket.Arn, !Sub '${RawBucket.Arn}/*']
             Condition:
               Bool: {'aws:SecureTransport': false}
+  DataTransportPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt DataBucket.Arn, !Sub '${DataBucket.Arn}/*']
+            Condition:
+              Bool: {'aws:SecureTransport': false}
 Outputs:
   RawBucketName: {Value: !Ref RawBucket}
   DataBucketName: {Value: !Ref DataBucket}
