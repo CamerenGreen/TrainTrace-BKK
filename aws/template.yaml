@@ -143,6 +143,11 @@ Resources:
             Resource: [!GetAtt DataBucket.Arn, !Sub '${DataBucket.Arn}/*']
             Condition:
               Bool: {'aws:SecureTransport': false}
+  ParserFailures:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
 Outputs:
   RawBucketName: {Value: !Ref RawBucket}
   DataBucketName: {Value: !Ref DataBucket}
