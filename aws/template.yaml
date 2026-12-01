@@ -247,3 +247,7 @@ Outputs:
   AthenaWorkGroup: {Value: !Ref WorkGroup}
 
 
+  WebsiteBucketName: {Value: !Ref WebsiteBucket}
+  WebsiteDistributionId: {Value: !Ref WebsiteDistribution}
+  WebsiteUrl: {Value: !Sub 'https://${WebsiteDistribution.DomainName}'}
+  ParserFailureQueueUrl: {Value: !Ref ParserFailures}
