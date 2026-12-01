@@ -37,6 +37,12 @@ Resources:
       Dockerfile: Dockerfile
       DockerTag: traintrace-parser
     Properties:
+      EventInvokeConfig:
+        MaximumRetryAttempts: 2
+        DestinationConfig:
+          OnFailure:
+            Type: SQS
+            Destination: !GetAtt ParserFailures.Arn
       PackageType: Image
       Architectures: [x86_64]
       MemorySize: 1024
