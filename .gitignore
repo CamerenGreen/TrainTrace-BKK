@@ -5,3 +5,7 @@ dist
 .env.*
 *.log
 .DS_Store
+data-export/
+.aws-sam/
+__pycache__/
+.venv/
