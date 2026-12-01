@@ -220,6 +220,26 @@ Resources:
           CachePolicyId: !Ref WebsiteCache
           ResponseHeadersPolicyId: !Ref WebsiteHeaders
         ViewerCertificate: {CloudFrontDefaultCertificate: true}
+  WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebsiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${WebsiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${WebsiteDistribution}'
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt WebsiteBucket.Arn, !Sub '${WebsiteBucket.Arn}/*']
+            Condition:
+              Bool: {'aws:SecureTransport': false}
 Outputs:
   RawBucketName: {Value: !Ref RawBucket}
   DataBucketName: {Value: !Ref DataBucket}
