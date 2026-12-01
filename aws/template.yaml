@@ -1,0 +1,122 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: TrainTrace estimated OD matrix storage, parser and Athena catalog
+Resources:
+  RawBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub '${AWS::StackName}-raw-${AWS::AccountId}'
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+  DataBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireQueryResults
+            Status: Enabled
+            Prefix: query-results/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration: {NoncurrentDays: 30}
+  Parser:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: parser
+      Dockerfile: Dockerfile
+      DockerTag: traintrace-parser
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 120
+      Environment:
+        Variables:
+          OUTPUT_BUCKET: !Ref DataBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub 'arn:${AWS::Partition}:s3:::${AWS::StackName}-raw-${AWS::AccountId}/*'
+        - S3CrudPolicy:
+            BucketName: !Ref DataBucket
+      Events:
+        Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref RawBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - {Name: prefix, Value: raw/}
+                  - {Name: suffix, Value: .json}
+  ParserLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Parser}'
+      RetentionInDays: 14
+  Database:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Description: TrainTrace estimated directed origin destination pairs
+  ODTable:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseName: !Ref Database
+      TableInput:
+        Name: od_matrix
+        TableType: EXTERNAL_TABLE
+        Parameters: {classification: parquet, EXTERNAL: 'TRUE'}
+        StorageDescriptor:
+          Location: !Sub 's3://${DataBucket}/processed/od_matrix/'
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          Columns:
+            - {Name: origin_id, Type: string}
+            - {Name: origin_name, Type: string}
+            - {Name: origin_line, Type: string}
+            - {Name: destination_id, Type: string}
+            - {Name: destination_name, Type: string}
+            - {Name: destination_line, Type: string}
+            - {Name: estimated_minutes, Type: double}
+            - {Name: estimated_fare_thb, Type: double}
+            - {Name: transfers, Type: bigint}
+            - {Name: stops, Type: bigint}
+            - {Name: path, Type: 'array<string>'}
+            - {Name: is_estimate, Type: boolean}
+            - {Name: generated_at, Type: string}
+  WorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Sub '${AWS::StackName}-queries'
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        BytesScannedCutoffPerQuery: 104857600
+        PublishCloudWatchMetricsEnabled: true
+        ResultConfiguration:
+          OutputLocation: !Sub 's3://${DataBucket}/query-results/'
+          EncryptionConfiguration: {EncryptionOption: SSE_S3}
+Outputs:
+  RawBucketName: {Value: !Ref RawBucket}
+  DataBucketName: {Value: !Ref DataBucket}
+  DatabaseName: {Value: !Ref Database}
+  AthenaWorkGroup: {Value: !Ref WorkGroup}
+
+
