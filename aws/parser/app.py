@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import math
 from urllib.parse import unquote_plus
 import boto3
 from botocore.exceptions import ClientError
@@ -17,14 +18,25 @@ SCHEMA = pa.schema([
 def parse(payload):
     if payload.get("schema_version") != 1:
         raise ValueError("Unsupported schema version")
+    if not isinstance(payload.get("generated_at"), str) or not payload["generated_at"]:
+        raise ValueError("Missing generation timestamp")
     rows = payload["rows"]
     n = payload["station_count"]
-    if n < 2 or len(rows) != n * (n - 1):
+    if type(n) is not int or n < 2 or len(rows) != n * (n - 1):
         raise ValueError("Incomplete directed OD matrix")
     seen = set()
     origins = set()
     for row in rows:
+        for field in ("estimated_minutes", "estimated_fare_thb", "transfers", "stops"):
+            value = row[field]
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"Invalid numeric field: {field}")
+        for field in ("transfers", "stops"):
+            if type(row[field]) is not int:
+                raise ValueError(f"Expected integer: {field}")
         pair = (row["origin_id"], row["destination_id"])
+        if any(not isinstance(value, str) or not value for value in pair):
+            raise ValueError("Invalid station identifier")
         if pair[0] == pair[1] or pair in seen:
             raise ValueError("Duplicate or self pair")
         seen.add(pair)
