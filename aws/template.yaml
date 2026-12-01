@@ -48,9 +48,13 @@ Resources:
         - Statement:
             - Effect: Allow
               Action: s3:GetObject
-              Resource: !Sub 'arn:${AWS::Partition}:s3:::${AWS::StackName}-raw-${AWS::AccountId}/*'
-        - S3CrudPolicy:
-            BucketName: !Ref DataBucket
+              Resource: !Sub 'arn:${AWS::Partition}:s3:::${AWS::StackName}-raw-${AWS::AccountId}/raw/od-matrix.json'
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject]
+              Resource: !Sub '${DataBucket.Arn}/processed/od_matrix/data.parquet'
+            - Effect: Allow
+              Action: s3:ListBucket
+              Resource: !GetAtt DataBucket.Arn
       Events:
         Upload:
           Type: S3
