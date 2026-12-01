@@ -68,7 +68,14 @@ def handler(event, context):
         response = s3.get_object(Bucket=source["bucket"]["name"], Key=key)
         if response["ContentLength"] > 50_000_000:
             raise ValueError("Input exceeds 50 MB")
-        table = parse(json.loads(response["Body"].read()))
+        body = response["Body"]
+        try:
+            raw = body.read(50_000_001)
+        finally:
+            body.close()
+        if len(raw) > 50_000_000:
+            raise ValueError("Input exceeds 50 MB")
+        table = parse(json.loads(raw))
         output = io.BytesIO()
         pq.write_table(table, output, compression="snappy")
         s3.put_object(Bucket=os.environ["OUTPUT_BUCKET"], Key="processed/od_matrix/data.parquet", Body=output.getvalue(), ContentType="application/vnd.apache.parquet", **condition)
