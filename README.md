@@ -48,4 +48,4 @@ The current network has seven independent cycles. A depth-first traversal enumer
 
 ## Deployment
 
-`npm run build` creates `dist/`. Existing Vercel/Netlify configuration supports the static Vite app. This work does not publish a deployment automatically.
+Production runs on AWS using CloudFront and private S3, with Lambda parsing route data into Parquet for Athena. GitHub `main` is the release source. See the [release instructions](aws/RELEASE.md) and [AWS setup](aws/README.md). Vercel automatic Git deployments remain disabled through `vercel.json`.
