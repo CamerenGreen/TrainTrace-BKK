@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "export:od": "node scripts/export-od.ts",
+    "test:parser": "uv run --with pyarrow==22.0.0 --with boto3==1.42.0 python aws/test_parser.py"
   },
   "dependencies": {
     "lucide-react": "0.487.0",
