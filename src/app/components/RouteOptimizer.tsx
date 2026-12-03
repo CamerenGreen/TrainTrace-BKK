@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownUp,
   ArrowRight,
-  ArrowUpRight,
   Clock3,
   Info,
   Route,
@@ -211,7 +210,6 @@ export function RouteOptimizer() {
           </a>
           <button onClick={() => dialog.current?.showModal()}>
             Data & fares
-            <ArrowUpRight size={14} />
           </button>
         </nav>
         <div className="header-clock">
@@ -301,7 +299,7 @@ export function RouteOptimizer() {
               </div>
               <button className="search-button" disabled={!valid} type="submit">
                 Find route
-                <ArrowRight size={18} />
+
               </button>
               <div className="departure-note">
                 <Clock3 size={13} />
@@ -355,7 +353,6 @@ export function RouteOptimizer() {
                   Siam
                   <ArrowRight size={13} />
                   Asok
-                  <ArrowUpRight size={14} />
                 </button>
                 <button
                   onClick={() => example("bts-sukhumvit:N8", "bts-silom:S12")}
@@ -363,7 +360,6 @@ export function RouteOptimizer() {
                   Mo Chit
                   <ArrowRight size={13} />
                   Bang Wa
-                  <ArrowUpRight size={14} />
                 </button>
                 <button
                   onClick={() => example("mrt-purple:PP01", "mrt-pink:MT01")}
@@ -371,7 +367,6 @@ export function RouteOptimizer() {
                   Khlong Bang Phai
                   <ArrowRight size={13} />
                   IMPACT
-                  <ArrowUpRight size={14} />
                 </button>
               </div>
             )}
@@ -412,7 +407,6 @@ export function RouteOptimizer() {
           </span>
           <button onClick={() => dialog.current?.showModal()}>
             Sources
-            <ArrowUpRight size={13} />
           </button>
         </footer>
       </main>

@@ -1,48 +1,118 @@
-/* Transit utility styling: hierarchy through type and space, not nested cards. */
-:root, body { font-family: Arial, "Segoe UI", sans-serif; color: #202724; background: #f4f5f3; }
-.app-header { height: 72px; border: 0; background: #fff; }
-.brand, .intro h1, .planner-title h2, .map-heading h2 { letter-spacing: normal; }
-.brand { font-size: 22px; }
-.brand-icon { border-radius: 4px; background: #173f32; }
-.brand-city { border: 0; padding: 0; margin-left: 6px; color: #515b55; letter-spacing: normal; font-size: 13px; }
-.intro { padding: 32px 0 28px; align-items: baseline; }
-.intro h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 700; max-width: 800px; }
-.estimate-badge { color: #515b55; font-size: 13px; padding: 0; font-weight: 400; }
-.estimate-badge > span { display: none; }
-.workspace { gap: 32px; grid-template-columns: 340px minmax(0, 1fr); }
-.planner-card { border: 0; border-radius: 0; box-shadow: none; padding: 24px; }
-.planner-title { margin-bottom: 24px; }
-.section-icon { display: none; }
-.planner-title h2, .map-heading h2 { font-size: 22px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: normal; text-transform: none; color: #515b55; }
-.map-card { border: 0; border-radius: 0; box-shadow: none; }
-.map-heading { padding: 24px 24px 16px; }
-.schematic-tag { border: 0; background: none; padding: 0; color: #515b55; font-size: 12px; }
-.map-filters { gap: 4px; }
-.map-filters button { border: 0; border-radius: 0; background: transparent; min-height: 44px; font-size: 13px; }
-.map-filters button.active { background: #edf0ed; box-shadow: inset 0 -2px #173f32; }
-.map-instruction { background: #fff; border: 0; border-radius: 0; box-shadow: none; color: #515b55; }
-.map-footer { border: 0; color: #515b55; font-size: 12px; }
-.preferences, .preferences button, .search-button, .station-input-wrap, .route-options button { border-radius: 4px; }
-.search-button { background: #173f32; min-height: 48px; }
-.preferences button { min-height: 44px; }
-.station-field label, .preference-label { font-size: 13px; color: #515b55; }
-.empty-journey { padding-top: 24px; }
-.empty-journey > button { border: 0; border-radius: 0; background: none; min-height: 44px; }
-.journey-metrics strong { color: #202724; font-size: 28px; }
-.journey-metrics div > span, .ride-step p, .planner-footnote, .departure-note { color: #515b55; }
-.station-popover, .data-dialog, .station-options { border-radius: 4px; }
-.map-controls { border-radius: 4px; }
-.map-controls button { width: 44px; height: 44px; }
-.page-footer { border: 0; color: #515b55; }
-button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #173f32; outline-offset: 3px; }
-@media (max-width: 1000px) { .workspace { grid-template-columns: 300px minmax(0, 1fr); gap: 20px; } }
-@media (max-width: 760px) {
-  .workspace { grid-template-columns: 1fr; }
-  .intro { display: block; padding: 24px 0; }
-  .intro h1 { font-size: 28px; }
-  .intro > .estimate-badge { max-width: none; margin-top: 12px; }
-  .planner-card { padding: 20px; }
-  .map-heading { padding: 20px; }
+/* Railway wayfinding: clear type, neutral surfaces, line colors reserved for routes. */
+:root, body {
+  font-family: "Source Sans 3 Variable", "Segoe UI", sans-serif;
+  color: #182b40;
+  background: #f1f3f5;
+  font-size: 16px;
+}
+input, button { font-family: inherit; }
+.app-header { height: 76px; background: #152b43; color: #fff; border: 0; gap: 48px; }
+.brand { font-size: 26px; font-weight: 650; letter-spacing: normal; gap: 10px; }
+.brand-icon { background: transparent; border-radius: 0; width: 32px; }
+.brand-city { border: 0; padding: 0; margin-left: 7px; font-size: 16px; color: #fff; letter-spacing: normal; font-weight: 400; }
+.app-header nav, .app-header nav button { color: #fff; font-size: 16px; }
+.app-header nav .nav-active { box-shadow: inset 0 -3px #fff; }
+.header-clock { font-size: 16px; font-variant-numeric: tabular-nums; }
+.header-clock span { color: #d6e0e9; }
+main { max-width: 1720px; padding: 0 3%; }
+.intro { padding: 32px 0 26px; align-items: baseline; }
+.intro h1 { font-size: clamp(28px, 2.8vw, 42px); font-weight: 600; letter-spacing: normal; line-height: 1.12; margin: 0; }
+.estimate-badge { padding: 0; font-size: 14px; font-weight: 400; color: #526172; white-space: nowrap; }
+.estimate-badge > span, .section-icon { display: none; }
+.workspace { grid-template-columns: 360px minmax(0, 1fr); gap: 28px; }
+.planner-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 24px; }
+.planner-title { margin-bottom: 24px; padding-top: 20px; }
+.planner-title h2, .map-heading h2 { font-size: 25px; font-weight: 600; letter-spacing: normal; margin: 0; }
+.station-field label, .preference-label { font-size: 16px; color: #182b40; font-weight: 600; }
+.field-marker { width: 21px; height: 21px; font-size: 12px; color: #182b40; border-color: #526172; }
+.field-marker.destination { background: #182b40; border-color: #182b40; border-radius: 0; }
+.station-input { height: 52px; border: 1px solid #8794a1; border-radius: 2px; background: #fff; color: #526172; }
+.station-input input { font-size: 18px; color: #182b40; }
+.station-input input::placeholder { color: #626e7a; }
+.station-input.is-open, .station-input:focus-within { border-color: #174f8a; box-shadow: 0 0 0 2px #174f8a; }
+.selected-line { font-size: 14px; color: #526172; }
+.station-options { top: 86px; border-radius: 2px; border-color: #8794a1; }
+.station-options [role="option"] { font-size: 16px; border-radius: 0; min-height: 48px; }
+.station-options small, .station-options b { font-size: 13px; color: #526172; }
+.station-options [role="option"]:hover, .station-options .active { background: #e8eff6; }
+.swap-row { height: 34px; }
+.swap-row > span { border-color: #8794a1; left: 10px; }
+.swap-row button { width: 36px; height: 36px; border: 0; border-radius: 2px; background: #e2e7ec; margin: 0; }
+.preferences { background: transparent; border-radius: 0; padding: 0; gap: 0; border-bottom: 1px solid #a5b0bb; }
+.preferences button { font-size: 14px; min-height: 44px; border-radius: 0; color: #526172; }
+.preferences button.active { background: transparent; color: #182b40; box-shadow: inset 0 -3px #182b40; }
+.search-button { background: #174f8a; min-height: 52px; border-radius: 2px; font-size: 18px; margin-top: 24px; }
+.search-button:hover:not(:disabled) { background: #123c69; }
+.search-button:disabled { opacity: 1; background: #d5dce3; color: #526172; }
+.departure-note { font-size: 13px; color: #526172; }
+.empty-journey { text-align: left; border: 0; margin-top: 28px; padding: 0; }
+.empty-journey .eyebrow, .eyebrow { font-size: 14px; letter-spacing: normal; text-transform: none; color: #526172; font-weight: 400; }
+.empty-journey > button { font-size: 16px; color: #182b40; min-height: 44px; border: 0; padding: 8px 0; }
+.empty-journey > button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.planner-footnote { margin: 28px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; color: #526172; }
+.planner-footnote p, .planner-footnote button { font-size: 14px; color: #526172; }
+.map-card { border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+.map-heading { padding: 20px 24px 12px; }
+.schematic-tag { display: inline; font-size: 13px; border: 0; background: none; color: #526172; padding: 0; }
+.map-filters { gap: 0 8px; padding-bottom: 12px; border-color: #dce2e8; }
+.map-filters button { border: 0; border-radius: 0; font-size: 14px; min-height: 44px; color: #36495b; padding: 6px 8px; }
+.map-filters button.active { background: #eaf0f6; box-shadow: inset 0 -2px #182b40; color: #182b40; }
+.map-filters i { width: 16px; height: 4px; border-radius: 0; }
+.map-viewport { background: #fff; height: 650px; }
+.station-label { fill: #253b4e; stroke: #fff; }
+.district-label { fill: #8a98a6; letter-spacing: 2px; }
+.map-instruction { background: #fff; border: 0; border-radius: 0; box-shadow: none; color: #526172; font-size: 13px; }
+.instruction-dot { display: none; }
+.map-controls { border-radius: 2px; border-color: #a5b0bb; box-shadow: none; }
+.map-controls button { width: 44px; height: 44px; color: #182b40; }
+.map-footer { border-color: #dce2e8; font-size: 13px; color: #526172; }
+.station-popover, .data-dialog { border-radius: 2px; }
+.station-popover .eyebrow { font-size: 13px; letter-spacing: normal; }
+.station-popover > div button { font-size: 14px; min-height: 44px; border-radius: 2px; background: #e8eff6; }
+.station-popover > div button:last-child { background: #174f8a; }
+.result-topline, .result-topline button { font-size: 14px; color: #526172; }
+.route-options button { border: 0; border-bottom: 2px solid #c7d0d9; border-radius: 0; font-size: 14px; min-width: 145px; padding: 10px 8px; }
+.route-options button.active { background: #e2eaf2; border-color: #174f8a; }
+.route-options small { font-size: 13px; color: #526172; }
+.journey-heading h3 { font-size: 22px; }
+.journey-metrics strong { font-size: 34px; font-weight: 600; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+.journey-metrics strong small, .journey-metrics div > span { font-size: 13px; color: #526172; }
+.journey-metrics div > span svg { display: none; }
+.arrival { flex-wrap: wrap; font-size: 14px; color: #526172; border-top-style: solid; }
+.arrival b { color: #182b40; }
+.service-notice { font-size: 14px; color: #70521a; border-radius: 2px; }
+.line-label, .ride-step h4, .walk-step { font-size: 16px; }
+.ride-step p, .ride-step details, .ride-step summary, .fare-details, .fare-details summary { font-size: 14px; }
+.ride-step p { color: #526172; }
+.fare-details small { font-size: 13px; }
+.page-footer, .page-footer button { font-size: 14px; color: #526172; border: 0; }
+.data-dialog p { font-size: 16px; line-height: 1.6; }
+.data-dialog h2 { font-size: 28px; }
+.data-dialog h3 { font-size: 18px; }
+.source-links a { font-size: 15px; }
+.data-dialog .data-date { font-size: 13px; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #287bc2; outline-offset: 4px; }
+@media (min-width: 1550px) { .map-viewport { height: 720px; } }
+@media (max-width: 1100px) { .workspace { grid-template-columns: 320px minmax(0, 1fr); gap: 24px; } .app-header { gap: 28px; } }
+@media (max-width: 800px) {
+  .app-header { height: 68px; padding: 0 5%; }
+  .brand { font-size: 24px; }
+  .header-clock { font-size: 14px; }
+  main { padding: 0 5%; }
+  .intro { display: block; padding: 28px 0 20px; }
+  .intro h1 { font-size: 32px; max-width: 500px; }
+  .intro > .estimate-badge { margin-top: 12px; max-width: none; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .planner-card { padding: 0 0 24px; }
+  .planner-title { padding-top: 8px; }
+  .planner-footnote { margin: 20px 0 0; padding: 0; }
+  .map-heading { padding: 20px 16px 12px; }
+  .map-filters { padding-left: 8px; padding-right: 8px; }
+  .map-filters button { font-size: 14px; }
+  .map-viewport { height: 520px; }
+  .map-footer { padding: 14px 16px; }
+  .map-instruction { font-size: 12px; max-width: calc(100% - 88px); left: 8px; }
+  .map-heading h2 { font-size: 25px; }
+  .page-footer { margin: 0; padding: 24px 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
